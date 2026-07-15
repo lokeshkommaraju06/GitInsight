@@ -49,13 +49,13 @@ const Dashboard = () => {
       setRepo(data);
       
       // Fetch charts data in parallel
-      const [langData, commitsData] = Promise.all([
+      const [langData, commitsData] = await Promise.all([
         githubService.getLanguages(searchStr, user.token).catch(() => null),
         githubService.getCommits(searchStr, user.token).catch(() => null)
       ]);
       
-      langData.then(res => setLanguages(res));
-      commitsData.then(res => setCommits(res));
+      setLanguages(langData);
+      setCommits(commitsData);
       
       fetchHistory(); // Refresh history
     } catch (err) {
