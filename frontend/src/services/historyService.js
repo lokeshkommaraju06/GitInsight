@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:5000/api/history/';
+const API_URL = '/api/history/';
 
 const getHistory = async (token) => {
   const config = {

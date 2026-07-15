@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:5000/api/github/';
+const API_URL = '/api/github/';
 
 const getRepository = async (query, token) => {
   const config = {
