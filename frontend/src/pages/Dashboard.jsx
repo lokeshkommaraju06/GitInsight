@@ -36,6 +36,11 @@ const Dashboard = () => {
     if (e) e.preventDefault();
     if (!searchStr) return;
 
+    if (!searchStr.includes('/')) {
+      setError('Please enter the repository in "owner/repository" format (e.g., facebook/react, microsoft/vscode)');
+      return;
+    }
+
     setLoading(true);
     setError('');
     setRepo(null);
@@ -97,6 +102,28 @@ const Dashboard = () => {
           {loading ? 'Searching...' : 'Search'}
         </button>
       </form>
+
+      <div style={{ marginBottom: '15px', display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+        <span style={{ fontSize: '0.85rem', color: '#586069' }}>Popular:</span>
+        {['facebook/react', 'microsoft/vscode', 'nodejs/node', 'tailwindlabs/tailwindcss'].map((example) => (
+          <button
+            key={example}
+            type="button"
+            onClick={() => handleSearch(null, example)}
+            style={{
+              fontSize: '0.8rem',
+              padding: '3px 10px',
+              backgroundColor: '#f1f8ff',
+              color: '#0366d6',
+              border: '1px solid #c8e1ff',
+              borderRadius: '12px',
+              cursor: 'pointer'
+            }}
+          >
+            {example}
+          </button>
+        ))}
+      </div>
 
       {recentSearches.length > 0 && (
         <div style={{ marginBottom: '20px' }}>
