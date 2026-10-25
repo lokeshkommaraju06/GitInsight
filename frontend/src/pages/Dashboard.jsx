@@ -25,10 +25,16 @@ const Dashboard = () => {
 
   const fetchHistory = async () => {
     try {
+      if (!user || !user.token) return;
       const data = await historyService.getHistory(user.token);
-      setRecentSearches(data);
+      if (Array.isArray(data)) {
+        setRecentSearches(data);
+      } else {
+        setRecentSearches([]);
+      }
     } catch (err) {
       console.error('Error fetching history', err);
+      setRecentSearches([]);
     }
   };
 
@@ -125,12 +131,12 @@ const Dashboard = () => {
         ))}
       </div>
 
-      {recentSearches.length > 0 && (
+      {Array.isArray(recentSearches) && recentSearches.length > 0 && (
         <div style={{ marginBottom: '20px' }}>
           <span style={{ color: '#586069', fontSize: '0.9rem', marginRight: '10px' }}>Recent Searches:</span>
           {recentSearches.map(item => (
             <span 
-              key={item._id} 
+              key={item._id || item.query} 
               onClick={() => handleSearch(null, item.query)}
               style={{ cursor: 'pointer', color: '#0366d6', marginRight: '15px', fontSize: '0.9rem', textDecoration: 'underline' }}
             >

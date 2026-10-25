@@ -15,10 +15,12 @@ const Bookmarks = () => {
 
   const fetchBookmarks = async () => {
     try {
+      if (!user || !user.token) return;
       const data = await bookmarkService.getBookmarks(user.token);
-      setBookmarks(data);
+      setBookmarks(Array.isArray(data) ? data : []);
     } catch (err) {
       setError('Failed to fetch bookmarks');
+      setBookmarks([]);
     } finally {
       setLoading(false);
     }

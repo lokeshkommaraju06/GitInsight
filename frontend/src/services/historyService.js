@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = (import.meta.env.VITE_API_URL || '') + '/api/history/';
+const API_URL = (import.meta.env.VITE_API_URL || 'https://backend-one-phi-ja2a5oqi93.vercel.app') + '/api/history/';
 
 const getHistory = async (token) => {
   const config = {
